@@ -1,36 +1,103 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🌌 Arquivo Galáctico — 50 Anos de Guerra das Estrelas (1977–2027)
 
-## Getting Started
+Aplicação web desenvolvida para celebrar o **50º aniversário do lançamento de *Star Wars* (*Guerra das Estrelas*)**, permitindo que fãs registrem suas memórias, eras favoritas e homenagens em um arquivo interativo.
 
-First, run the development server:
+O foco técnico do projeto é a aplicação de **arquitetura em camadas** em um projeto **Next.js (App Router)** com **TypeScript**, validação rigorosa de dados e separação clara de responsabilidades.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+---
+
+## ✨ Funcionalidades
+
+- **Linha do tempo comemorativa** celebrando as eras da saga (1977–2027).
+- **Registro de homenagens e memórias** com validação em tempo real via Zod + React Hook Form.
+- **Gerenciamento de estado e persistência** encapsulado em hooks personalizados (`useTributes` e `useTributeForm`).
+- **Visualização estilizada por Lado da Força** (Luz, Sombrio e Cinza) com Tailwind CSS.
+- **Remoção e listagem** de registros salvos localmente (`localStorage`).
+
+---
+
+## 🛠️ Tecnologias Utilizadas
+
+- **[Next.js](https://nextjs.org/)** (App Router)
+- **[React](https://react.dev/)** (Hooks & Custom Hooks)
+- **[TypeScript](https://www.typescriptlang.org/)**
+- **[Tailwind CSS](https://tailwindcss.com/)**
+- **[React Hook Form](https://react-hook-form.com/)**
+- **[Zod](https://zod.dev/)** + `@hookform/resolvers`
+
+---
+
+## 🏗️ Arquitetura em Camadas
+
+O projeto foi organizado separando **Domínio**, **Infraestrutura**, **Aplicação** e **Apresentação** diretamente na raiz, facilitando manutenção, testes e uma futura troca do `localStorage` por uma API real.
+
+```text
+├── app/                          # Roteamento e páginas (Next.js App Router)
+│   ├── icon.svg                  # Favicon do projeto
+│   ├── layout.tsx
+│   ├── page.tsx                  # Página principal
+│   └── homenagem/
+│       └── page.tsx              # Página do formulário de registro
+│
+├── domain/                       # Regras puras, contratos e schemas Zod
+│   └── tribute/
+│       ├── tribute.schema.ts     # Validação e inferência de tipos
+│       └── tribute.types.ts      # Interfaces de domínio
+│
+├── infrastructure/               # Acesso a dados (localStorage / futuras APIs)
+│   └── repositories/
+│       └── tribute.repository.ts
+│
+├── application/                  # Casos de uso e Custom Hooks
+│   └── hooks/
+│       ├── useTributes.ts        # CRUD e sincronização de estado
+│       └── useTributeForm.ts     # Integração React Hook Form + Zod
+│
+└── presentation/                 # Componentes de UI puros (Tailwind CSS)
+    └── components/
+        ├── TributeForm.tsx
+        └── TributeCard.tsx
+
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Intalações:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- React Hook Form: `npm install react-hook-form`
+- Zod: `npm instal zod`
+- Resover: `npm install @hookform/resolvers`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+--- 
+## 🧩 Comandos e APIs Essenciais
 
-## Learn More
+### React Hook Form
 
-To learn more about Next.js, take a look at the following resources:
+Pense nele como o **gerente do formulário** (inputs, foco, envio, reset e erros).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Comando / API | O que faz na prática |
+| :--- | :--- |
+| `useForm({ defaultValues, resolver })` | Inicia o formulário e devolve os métodos de controle |
+| `register("campo")` | Conecta um `<input>`, `<select>` ou `<textarea>` ao formulário |
+| `handleSubmit(onValid, onInvalid?)` | Intercepta o `submit`, roda a validação e só chama `onValid` se estiver tudo certo |
+| `formState.errors` | Objeto com as mensagens de erro de cada campo |
+| `formState.isSubmitting` | Booleano útil para desabilitar botão enquanto envia |
+| `reset(values?)` | Limpa os campos ou restaura valores padrão |
+| `watch("campo")` | Observa o valor de um campo em tempo real (ex.: contador de caracteres) |
+| `setValue("campo", valor)` | Altera o valor de um campo via código |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Zod
 
-## Deploy on Vercel
+Pense nele como o **fiscal das regras** (define o formato dos dados e valida antes de aceitar).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Comando / API | O que faz na prática |
+| :--- | :--- |
+| `z.object({ ... })` | Define o schema de um objeto (ex.: dados de uma homenagem) |
+| `z.string()` / `z.number()` / `z.enum([...])` | Declara o tipo esperado do campo |
+| `.min(n, msg)` / `.max(n, msg)` | Regras de tamanho (texto) ou valor mínimo/máximo (número) |
+| `.optional()` / `.nullable()` | Permite campo ausente ou `null` |
+| `z.infer<typeof schema>` | Gera o `type` TypeScript automaticamente a partir do schema |
+| `schema.safeParse(data)` | Valida sem estourar exceção; retorna `{ success, data/error }` |
+| `schema.parse(data)` | Valida e lança `ZodError` se falhar (bom para APIs/repositórios) |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+> **Resumo:** **Zod** diz *o que é válido*; **React Hook Form** cuida *do DOM e do envio*; **`zodResolver`** (`@hookform/resolvers`) liga os dois no `useForm`.
+
+
