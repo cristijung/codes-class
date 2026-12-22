@@ -1,4 +1,3 @@
-// meu schema zod de validação p o formulário
 import { z } from "zod";
 
 // um enum
@@ -8,6 +7,7 @@ export const erasEnum = z.enum([
   "Sequências (2015-2019)",
   "Séries & Derivados",
 ]);
+
 
 export const forceSideEnum = z.enum(["Luz", "Sombrio", "Cinza"]);
 
@@ -35,3 +35,5 @@ export const tributeSchema = z.object({
     .max(280, "Máximo de 280 caracteres."),
   forceSide: forceSideEnum,
 });
+
+export type TributeFormData = z.infer<typeof tributeSchema>;
