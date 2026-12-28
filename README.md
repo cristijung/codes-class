@@ -100,4 +100,17 @@ Pense nele como o **fiscal das regras** (define o formato dos dados e valida ant
 
 > **Resumo:** **Zod** diz *o que é válido*; **React Hook Form** cuida *do DOM e do envio*; **`zodResolver`** (`@hookform/resolvers`) liga os dois no `useForm`.
 
+---
+
+## Comandos para rodar o projeto
+
+
+- `npm run dev:web`
+- `npm run dev:api`
+
+
+ou pelo workspace
+
+- `npm --workspace=apps/web run dev`
+
 
