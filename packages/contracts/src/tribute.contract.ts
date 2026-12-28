@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-// um enum
+// Eras oficiais da saga para o arquivo comemorativo de 50 anos
 export const erasEnum = z.enum([
   "Trilogia Original (1977-1983)",
   "Prelúdios (1999-2005)",
@@ -8,9 +8,10 @@ export const erasEnum = z.enum([
   "Séries & Derivados",
 ]);
 
-
+// Lados da Força usados na classificação visual e na persistência
 export const forceSideEnum = z.enum(["Luz", "Sombrio", "Cinza"]);
 
+// Contrato base de criação compartilhado entre Next.js (Web) e Nest.js (API)
 export const tributeSchema = z.object({
   authorName: z
     .string()
@@ -36,4 +37,14 @@ export const tributeSchema = z.object({
   forceSide: forceSideEnum,
 });
 
+// Contrato completo retornado pelo backend (Nest.js + Prisma)
+export const tributeEntitySchema = tributeSchema.extend({
+  id: z.string().uuid(),
+  createdAt: z.string().datetime(),
+});
+
+// Tipos inferidos a partir dos schemas Zod
+export type Era = z.infer<typeof erasEnum>;
+export type ForceSide = z.infer<typeof forceSideEnum>;
 export type TributeFormData = z.infer<typeof tributeSchema>;
+export type Tribute = z.infer<typeof tributeEntitySchema>;
