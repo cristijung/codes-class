@@ -9,6 +9,7 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@arquivo-galactico/contracts": "*",
     "@hookform/resolvers": "^7.0.24",
     "next": "16.5.3",
     "react": "19.3.1",
