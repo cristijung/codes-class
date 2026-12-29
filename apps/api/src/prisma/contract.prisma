@@ -5,22 +5,26 @@ capabilities {
   +postgresDriver
 }
 
-model User {
-  id        Int                @id @default(autoincrement())
-  email     String             @unique
-  username  String?
-  name      String?
-  posts     Post[]
-  createdAt DateTime           @default(now()) @onCreate(now())
-  updatedAt temporal.UpdatedAt
+enum ForceSide {
+  Luz
+  Sombrio
+  Cinza
 }
 
-model Post {
-  id        Int                @id @default(autoincrement())
-  title     String
-  content   String?
-  author    User               @relation(fields: [authorId], references: [id])
-  authorId  Int
-  createdAt DateTime           @default(now()) @onCreate(now())
-  updatedAt temporal.UpdatedAt
+enum TributeEra {
+  TRILOGIA_ORIGINAL
+  PRELUDIOS
+  SEQUENCIAS
+  SERIES_DERIVADOS
+}
+
+model Tribute {
+  id                String     @id @onCreate(uuid())
+  authorName        String
+  favoriteEra       TributeEra
+  favoriteCharacter String
+  releaseYearMemory Int
+  message           String
+  forceSide         ForceSide
+  createdAt         DateTime   @default(now()) @onCreate(now())
 }

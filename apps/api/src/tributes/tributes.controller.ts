@@ -1,7 +1,8 @@
 import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
-import { TributesService } from './tributes.service';
-import { CreateTributeDto } from './dto/create-tribute.dto';
-import { UpdateTributeDto } from './dto/update-tribute.dto';
+import { TributesService } from './tributes.service.js';
+import { CreateTributeDto } from './dto/create-tribute.dto.js';
+import { UpdateTributeDto } from './dto/update-tribute.dto.js';
+
 
 @Controller('tributes')
 export class TributesController {
@@ -19,16 +20,16 @@ export class TributesController {
 
   @Get(':id')
   findOne(@Param('id') id: string) {
-    return this.tributesService.findOne(+id);
+    return this.tributesService.findOne(id);
   }
 
   @Patch(':id')
   update(@Param('id') id: string, @Body() updateTributeDto: UpdateTributeDto) {
-    return this.tributesService.update(+id, updateTributeDto);
+    return this.tributesService.update(id, updateTributeDto);
   }
 
   @Delete(':id')
   remove(@Param('id') id: string) {
-    return this.tributesService.remove(+id);
+    return this.tributesService.remove(id);
   }
 }
